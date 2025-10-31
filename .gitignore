@@ -4,7 +4,4 @@
 out/
 .gradle/
 .DS_Store
-build.gradle
 build/
-gradle/
-settings.gradle
