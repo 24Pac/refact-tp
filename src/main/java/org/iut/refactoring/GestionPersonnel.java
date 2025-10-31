@@ -9,7 +9,15 @@ public class GestionPersonnel {
     public ArrayList<Object[]> employes = new ArrayList<>();
     public HashMap<String, Double> salairesEmployes = new HashMap<>();
     public ArrayList<String> logs = new ArrayList<>();
-    
+
+    private Employe findById(String id) {
+        return listeEmployes.stream()
+                .filter(e -> e.getId().equals(id))
+                .findFirst()
+                .orElse(null);
+    }
+
+
     public void ajouteSalarie(String type, String nom, double salaireDeBase, int experience, String equipe) {
         Object[] emp = new Object[6];
         emp[0] = UUID.randomUUID().toString();
