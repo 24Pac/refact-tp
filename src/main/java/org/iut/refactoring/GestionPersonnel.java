@@ -4,7 +4,8 @@ import java.util.*;
 import java.time.*;
 
 public class GestionPersonnel {
-    
+
+    public List<Employe> listeEmployes = new ArrayList<>();
     public ArrayList<Object[]> employes = new ArrayList<>();
     public HashMap<String, Double> salairesEmployes = new HashMap<>();
     public ArrayList<String> logs = new ArrayList<>();
@@ -19,6 +20,16 @@ public class GestionPersonnel {
         emp[5] = equipe;
         
         employes.add(emp);
+
+        TypeEmploye typeEnum;
+        try {
+            typeEnum = TypeEmploye.valueOf(type.replace(" ", "_"));
+        } catch (IllegalArgumentException e) {
+            typeEnum = TypeEmploye.INCONNU;
+        }
+
+        listeEmployes.add(new Employe((String)emp[0],nom,typeEnum,salaireDeBase,experience,equipe));
+
         
         double salaireFinal = salaireDeBase;
         if (type.equals("DEVELOPPEUR")) {
