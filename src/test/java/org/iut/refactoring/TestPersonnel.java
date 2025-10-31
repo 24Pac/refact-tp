@@ -30,7 +30,7 @@ public class TestPersonnel {
     void testAjouteChefDeProjet() {
         gestion.ajouteSalarie("CHEF DE PROJET", "Bob", 60000, 4, "RH");
         double salaire = gestion.salairesEmployes.values().iterator().next();
-        assertEquals(60000 * 1.5 * 1.1, salaire, 0.001);
+        assertEquals(60000 * 1.5 * 1.1 + 5000, salaire, 0.001);
     }
 
     @Test
@@ -52,10 +52,10 @@ public class TestPersonnel {
     @Test
     @DisplayName("Calcul du salaire d'un développeur")
     void testCalculSalaireDeveloppeur() {
-        gestion.ajouteSalarie("DEVELOPPEUR", "Eve", 70000, 8, "IT");
+        gestion.ajouteSalarie("DEVELOPPEUR", "Eve", 70000, 12, "IT");
         String eveId = (String) gestion.employes.getFirst()[0];
         double salaire = gestion.calculSalaire(eveId);
-        assertEquals(70000 * 1.2 * 1.15, salaire, 0.001);
+        assertEquals(70000 * 1.2 * 1.15*1.05, salaire, 0.001);
     }
 
     @Test

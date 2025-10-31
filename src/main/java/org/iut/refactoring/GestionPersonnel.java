@@ -19,8 +19,9 @@ public class GestionPersonnel {
 
 
     public void ajouteSalarie(String type, String nom, double salaireDeBase, int experience, String equipe) {
+        String id = UUID.randomUUID().toString();
         Object[] emp = new Object[6];
-        emp[0] = UUID.randomUUID().toString();
+        emp[0] = id;
         emp[1] = type;
         emp[2] = nom;
         emp[3] = salaireDeBase;
@@ -37,67 +38,36 @@ public class GestionPersonnel {
         }
 
         listeEmployes.add(new Employe((String)emp[0],nom,typeEnum,salaireDeBase,experience,equipe));
-
+        double salaireFinal = calculSalaireFinal(typeEnum, salaireDeBase, experience);
         
-        double salaireFinal = salaireDeBase;
-        if (type.equals("DEVELOPPEUR")) {
-            salaireFinal = salaireDeBase * 1.2;
-            if (experience > 5) {
-                salaireFinal = salaireFinal * 1.15;
-            }
-        } else if (type.equals("CHEF DE PROJET")) {
-            salaireFinal = salaireDeBase * 1.5;
-            if (experience > 3) {
-                salaireFinal = salaireFinal * 1.1;
-            }
-        } else if (type.equals("STAGIAIRE")) {
-            salaireFinal = salaireDeBase * 0.6;
-        }
-        
-        salairesEmployes.put((String)emp[0], salaireFinal);
+        salairesEmployes.put(id, salaireFinal);
         
         logs.add(LocalDateTime.now() + " - Ajout de l'employé: " + nom);
     }
     
-    public double calculSalaire(String employeId) {
-        Object[] emp = null;
-        for (Object[] e : employes) {
-            if (e[0].equals(employeId)) {
-                emp = e;
-                break;
-            }
-        }
-        if (emp == null) {
-            System.out.println("ERREUR: impossible de trouver l'employé");
-            return 0;
-        }
-        
-        String type = (String) emp[1];
-        double salaireDeBase = (double) emp[3];
-        int experience = (int) emp[4];
-        
+    public double calculSalaireFinal(TypeEmploye type, double salaireDeBase, int experience) {
         double salaireFinal = salaireDeBase;
-        if (type.equals("DEVELOPPEUR")) {
-            salaireFinal = salaireDeBase * 1.2;
-            if (experience > 5) {
-                salaireFinal = salaireFinal * 1.15;
+        switch (type) {
+            case DEVELOPPEUR -> {
+                salaireFinal *= 1.2;
+                if (experience > 5) salaireFinal *=1.15;
+                if (experience > 10) salaireFinal *=1.05;
             }
-            if (experience > 10) {
-                salaireFinal = salaireFinal * 1.05; // bonus
+            case CHEF_DE_PROJET -> {
+                salaireFinal *= 1.5;
+                if (experience > 3) salaireFinal *=1.1;
+                salaireFinal += 5000;
             }
-        } else if (type.equals("CHEF DE PROJET")) {
-            salaireFinal = salaireDeBase * 1.5;
-            if (experience > 3) {
-                salaireFinal = salaireFinal * 1.1;
-            }
-            salaireFinal = salaireFinal + 5000; // bonus
-        } else if (type.equals("STAGIAIRE")) {
-            salaireFinal = salaireDeBase * 0.6;
-            // Pas de bonus pour les stagiaires
-        } else {
-            salaireFinal = salaireDeBase;
+            case STAGIAIRE -> salaireFinal*=0.6;
+            default -> salaireFinal = salaireDeBase;
         }
         return salaireFinal;
+    }
+
+    public double calculSalaire(String employeId) {
+        Employe emp = findById(employeId);
+        if (emp == null) return 0;
+        return calculSalaireFinal(emp.getType(), emp.getSalaireBase(), emp.getExperience());
     }
     
     public void generationRapport(String typeRapport, String filtre) {
