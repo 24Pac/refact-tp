@@ -139,34 +139,25 @@ public class GestionPersonnel {
     }
     
     public double calculBonusAnnuel(String employeId) {
-        Object[] emp = null;
-        for (Object[] e : employes) {
-            if (e[0].equals(employeId)) {
-                emp = e;
-                break;
-            }
-        } 
+        Employe emp = findById(employeId);
         if (emp == null) return 0;
-        
-        String type = (String) emp[1];
-        int experience = (int) emp[4];
-        double salaireDeBase = (double) emp[3];
-        
-        double bonus = 0;
-        if (type.equals("DEVELOPPEUR")) {
-            bonus = salaireDeBase * 0.1;
-            if (experience > 5) {
-                bonus = bonus * 1.5;
+        TypeEmploye type = emp.getType();
+        int experience = emp.getExperience();
+        double salaireDeBase = emp.getSalaireBase();
+
+        return switch (type) {
+            case DEVELOPPEUR -> {
+                double b = salaireDeBase * 0.1;
+                if (experience > 5) b *= 1.5;
+                yield b;
             }
-        } else if (type.equals("CHEF DE PROJET")) {
-            bonus = salaireDeBase * 0.2;
-            if (experience > 3) {
-                bonus = bonus * 1.3;
+            case CHEF_DE_PROJET -> {
+                double b = salaireDeBase * 0.2;
+                if (experience > 3) b *= 1.3;
+                yield b;
             }
-        } else if (type.equals("STAGIAIRE")) {
-            bonus = 0; // Pas de bonus
-        }
-        return bonus;
+            default -> 0.0;
+        };
     }
 }
 
