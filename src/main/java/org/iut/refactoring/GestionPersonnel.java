@@ -99,20 +99,26 @@ public class GestionPersonnel {
     }
     
     public void avancementEmploye(String employeId, String newType) {
-        for (Object[] emp : employes) {
-            if (emp[0].equals(employeId)) {
-                emp[1] = newType;
-                
-                double baseSalary = (double) emp[3];
-                double nouveauSalaire = calculSalaire(employeId);
-                salairesEmployes.put(employeId, nouveauSalaire);
-                
-                logs.add(LocalDateTime.now() + " - Employé promu: " + emp[2]);
-                System.out.println("Employé promu avec succès!");
-                return;
-            }
+        Employe emp = findById(employeId);
+        if (emp == null) {
+            System.out.println("Impossible de trouver l'employé");
+            return;
         }
-        System.out.println("ERREUR: impossible de trouver l'employé");
+        TypeEmploye typeEnum;
+        try {
+            typeEnum = TypeEmploye.valueOf(newType.replace(" ", "_").toUpperCase());
+        } catch (IllegalArgumentException e) {
+            typeEnum = TypeEmploye.INCONNU;
+        }
+
+        emp.setType(typeEnum);
+
+        double nouveauSalaire = calculSalaireFinal(typeEnum, emp.getSalaireBase(), emp.getExperience());
+        salairesEmployes.put(employeId, nouveauSalaire);
+
+        logs.add(LocalDateTime.now() + " - Avancement de l'employé: " + emp.getNom() + " au poste de " + newType);
+        System.out.println("Employé promu avec succès!");
+
     }
     
     public ArrayList<Object[]> getEmployesParDivision(String division) {
