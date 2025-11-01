@@ -84,29 +84,38 @@ public class TestPersonnel {
     }
 
     @Test
-    @DisplayName("Génération de rapport de salaire")
-    void testGenerationRapportSalaire() {
-        gestion.ajouteSalarie("DEVELOPPEUR", "Alice", 50000, 6, "IT");
-        gestion.generationRapport("SALAIRE", "IT");
+    @DisplayName("Génération de rapport de salaire filtré par IT")
+    void testGenerationRapportSalaireFiltre() {
+        String id1 = gestion.ajouteSalarie("DEVELOPPEUR", "Alice", 50000, 6, "IT");
+        String id2 = gestion.ajouteSalarie("STAGIAIRE", "Bob", 20000, 1, "RH");
+        List<String> rapport = gestion.generationRapport(TypeRapport.SALAIRE, "IT");
+        assertEquals(1, rapport.size());
+        assertTrue(rapport.getFirst().contains("Alice"));
+        assertTrue(rapport.getFirst().contains("Salaire"));
         assertTrue(gestion.logs.getLast().contains("Rapport généré"));
+
     }
 
     @Test
-    @DisplayName ("Génération rapport d'expérience")
+    @DisplayName ("Génération rapport d'expérience sans filtre")
     void testGenerationRapportExp() {
         gestion.ajouteSalarie("CHEF DE PROJET", "Bob", 60000, 4, "RH");
-        gestion.generationRapport("EXPERIENCE", null);
-        assertTrue(gestion.logs.getLast().contains("Rapport généré"));
+        List<String> rapport = gestion.generationRapport(TypeRapport.EXPERIENCE, null);
+        assertEquals(1, rapport.size());
+        assertTrue(rapport.getFirst().contains("Bob"));
+        assertTrue(rapport.getFirst().contains("4"));
     }
 
     @Test
-    @DisplayName ("Génération rapport de division")
+    @DisplayName ("Génération rapport de division par div")
     void testGenerationRapportDivision() {
         gestion.ajouteSalarie("DEVELOPPEUR", "Charlie", 70000, 5, "IT");
         gestion.ajouteSalarie("STAGIAIRE", "Dan", 20000, 0, "IT");
         gestion.ajouteSalarie("CHEF DE PROJET", "Eve", 80000, 6, "RH");
-        gestion.generationRapport("DIVISION", null);
-        assertTrue(gestion.logs.getLast().contains("Rapport généré"));
+        List<String> rapport = gestion.generationRapport(TypeRapport.DIVISION, null);
+        assertEquals(2, rapport.size());
+        assertTrue(rapport.stream().anyMatch(line -> line.contains("IT") && line.contains("2")));
+        assertTrue(rapport.stream().anyMatch(line -> line.contains("RH") && line.contains("1")));
     }
 
     @Test

@@ -7,6 +7,7 @@ public class GestionPersonnel {
 
     public List<Employe> listeEmployes = new ArrayList<>();
     public List<String> logs = new ArrayList<>();
+    private final Rapport rapport = new Rapport(this);
 
     private Employe findById(String id) {
         return listeEmployes.stream()
@@ -57,32 +58,10 @@ public class GestionPersonnel {
         return calculSalaireFinal(emp.getType(), emp.getSalaireBase(), emp.getExperience());
     }
     
-    public void generationRapport(String typeRapport, String filtre) {
-        System.out.println("=== RAPPORT: " + typeRapport + " ===");
-        
-        if (typeRapport.equals("SALAIRE")) {
-            for (Employe e : listeEmployes) {
-                if (filtre == null || filtre.isEmpty() || e.getDivision().equals(filtre)) {
-                    double salaire = calculSalaire(e.getId());
-                    System.out.println(e.getNom() + ": " + salaire + " €");
-                }
-            }
-        } else if (typeRapport.equals("EXPERIENCE")) {
-            for (Employe e : listeEmployes) {
-                if (filtre == null || filtre.isEmpty() || e.getDivision().equals(filtre))
-                    System.out.println(e.getNom() + ": " + e.getExperience() + " ans d'expérience");
-            }
-        } else if (typeRapport.equals("DIVISION")) {
-            HashMap<String, Integer> compteurDivisions = new HashMap<>();
-            for (Employe e : listeEmployes) {
-                String div = e.getDivision();
-                compteurDivisions.put(div, compteurDivisions.getOrDefault(div, 0) + 1);
-            }
-            for (Map.Entry<String, Integer> entry : compteurDivisions.entrySet()) {
-                System.out.println(entry.getKey() + ": " + entry.getValue() + " employés");
-            }
-        }
+    public List<String> generationRapport(TypeRapport typeRapport, String filtre) {
+        List<String> lignes = rapport.generate(listeEmployes, typeRapport, filtre);
         logs.add(LocalDateTime.now() + " - Rapport généré: " + typeRapport);
+        return lignes;
     }
     
     public void avancementEmploye(String employeId, String newType) {
@@ -102,7 +81,6 @@ public class GestionPersonnel {
 
 
         logs.add(LocalDateTime.now() + " - Avancement de l'employé: " + emp.getNom() + " au poste de " + newType);
-        System.out.println("Employé promu avec succès!");
 
     }
     
