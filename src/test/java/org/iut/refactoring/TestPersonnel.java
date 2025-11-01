@@ -129,7 +129,7 @@ public class TestPersonnel {
         gestion.ajouteSalarie("CHEF DE PROJET", "Bob", 60000, 4, "RH");
         gestion.ajouteSalarie("STAGIAIRE", "Charlie", 20000, 0, "IT");
 
-        List<Object[]> res = gestion.getEmployesParDivision("IT");
+        List<Employe> res = gestion.getEmployesParDivision("IT");
         assertEquals(2, res.size());
     }
 
@@ -137,7 +137,7 @@ public class TestPersonnel {
     @DisplayName("Employés par division vide")
     void testEmployesParDivisionVide() {
         gestion.ajouteSalarie("DEVELOPPEUR", "Alice", 50000, 6, "IT");
-        List<Object[]> res = gestion.getEmployesParDivision("RH");
+        List<Employe> res = gestion.getEmployesParDivision("RH");
         assertTrue(res.isEmpty());
     }
 

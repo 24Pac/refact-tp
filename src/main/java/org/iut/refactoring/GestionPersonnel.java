@@ -121,10 +121,10 @@ public class GestionPersonnel {
 
     }
     
-    public ArrayList<Object[]> getEmployesParDivision(String division) {
-        ArrayList<Object[]> resultat = new ArrayList<>();
-        for (Object[] emp : employes) {
-            if (emp[5].equals(division)) {
+    public List<Employe> getEmployesParDivision(String division) {
+        List<Employe> resultat = new ArrayList<>();
+        for (Employe emp : listeEmployes) {
+            if (emp.getDivision().equals(division)) {
                 resultat.add(emp); 
             }
         }
