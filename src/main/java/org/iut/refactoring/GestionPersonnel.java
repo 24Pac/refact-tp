@@ -74,28 +74,21 @@ public class GestionPersonnel {
         System.out.println("=== RAPPORT: " + typeRapport + " ===");
         
         if (typeRapport.equals("SALAIRE")) {
-            for (Object[] emp : employes) {
-                if (filtre == null || filtre.isEmpty() || 
-                    emp[5].equals(filtre)) {
-                    String id = (String) emp[0];
-                    String nom = (String) emp[2];
-                    double salaire = calculSalaire(id);
-                    System.out.println(nom + ": " + salaire + " €");
+            for (Employe e : listeEmployes) {
+                if (filtre == null || filtre.isEmpty() || e.getDivision().equals(filtre)) {
+                    double salaire = calculSalaire(e.getId());
+                    System.out.println(e.getNom() + ": " + salaire + " €");
                 }
             }
         } else if (typeRapport.equals("EXPERIENCE")) {
-            for (Object[] emp : employes) {
-                if (filtre == null || filtre.isEmpty() || 
-                    emp[5].equals(filtre)) {
-                    String nom = (String) emp[2];
-                    int exp = (int) emp[4];
-                    System.out.println(nom + ": " + exp + " années");
-                }
+            for (Employe e : listeEmployes) {
+                if (filtre == null || filtre.isEmpty() || e.getDivision().equals(filtre))
+                    System.out.println(e.getNom() + ": " + e.getExperience() + " ans d'expérience");
             }
         } else if (typeRapport.equals("DIVISION")) {
             HashMap<String, Integer> compteurDivisions = new HashMap<>();
-            for (Object[] emp : employes) {
-                String div = (String) emp[5];
+            for (Employe e : listeEmployes) {
+                String div = e.getDivision();
                 compteurDivisions.put(div, compteurDivisions.getOrDefault(div, 0) + 1);
             }
             for (Map.Entry<String, Integer> entry : compteurDivisions.entrySet()) {
