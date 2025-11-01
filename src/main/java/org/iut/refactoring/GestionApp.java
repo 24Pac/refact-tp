@@ -9,13 +9,13 @@ class GestionApp {
         app.ajouteSalarie("STAGIAIRE", "Charlie", 20000, 0, "IT");
         app.ajouteSalarie("DEVELOPPEUR", "Dan", 55000, 12, "IT");
         
-        String aliceId = (String) app.employes.get(0)[0];
+        String aliceId = app.listeEmployes.getFirst().getId();
         
         System.out.println("Salaire de Alice: " + app.calculSalaire(aliceId) + " €");
         System.out.println("Bonus de Alice: " + app.calculBonusAnnuel(aliceId) + " €");
         
-        app.generationRapport("SALAIRE", "IT");
-        app.generationRapport("EQUIPE", null);
+        app.generationRapport(TypeRapport.SALAIRE, "IT");
+        app.generationRapport(TypeRapport.DIVISION, null);
         
         app.avancementEmploye(aliceId, "CHEF DE PROJET");
         
