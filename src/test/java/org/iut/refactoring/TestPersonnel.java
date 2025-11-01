@@ -20,32 +20,32 @@ public class TestPersonnel {
     @Test
     @DisplayName("Ajout d'un développeur")
     void testAjouteEmploye() {
-        gestion.ajouteSalarie("DEVELOPPEUR", "Alice", 50000, 6, "IT");
-        double salaire = gestion.salairesEmployes.values().iterator().next();
+        String id = gestion.ajouteSalarie("DEVELOPPEUR", "Alice", 50000, 6, "IT");
+        double salaire = gestion.calculSalaire(id);
         assertEquals(50000 * 1.2 * 1.15, salaire, 0.001);
     }
 
     @Test
     @DisplayName("Ajout d'un chef de projet")
     void testAjouteChefDeProjet() {
-        gestion.ajouteSalarie("CHEF DE PROJET", "Bob", 60000, 4, "RH");
-        double salaire = gestion.salairesEmployes.values().iterator().next();
+        String id = gestion.ajouteSalarie("CHEF DE PROJET", "Bob", 60000, 4, "RH");
+        double salaire = gestion.calculSalaire(id);
         assertEquals(60000 * 1.5 * 1.1 + 5000, salaire, 0.001);
     }
 
     @Test
     @DisplayName("Ajout d'un stagiaire")
     void testAjouteStagiaire() {
-        gestion.ajouteSalarie("STAGIAIRE", "Charlie", 20000, 0, "IT");
-        double salaire = gestion.salairesEmployes.values().iterator().next();
+        String id = gestion.ajouteSalarie("STAGIAIRE", "Charlie", 20000, 0, "IT");
+        double salaire = gestion.calculSalaire(id);
         assertEquals(20000 * 0.6, salaire, 0.001);
     }
 
     @Test
     @DisplayName("Ajout d'un salarié inconnu")
     void testAjoutEmployeInconnu() {
-        gestion.ajouteSalarie("INCONNU", "Dan", 55000, 12, "IT");
-        double salaire = gestion.salairesEmployes.values().iterator().next();
+        String id = gestion.ajouteSalarie("INCONNU", "Dan", 55000, 12, "IT");
+        double salaire = gestion.calculSalaire(id);
         assertEquals(55000, salaire, 0.001);
     }
 

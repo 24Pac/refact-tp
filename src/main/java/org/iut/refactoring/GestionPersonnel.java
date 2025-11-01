@@ -6,7 +6,6 @@ import java.time.*;
 public class GestionPersonnel {
 
     public List<Employe> listeEmployes = new ArrayList<>();
-    public Map<String, Double> salairesEmployes = new HashMap<>();
     public List<String> logs = new ArrayList<>();
 
     private Employe findById(String id) {
@@ -17,7 +16,7 @@ public class GestionPersonnel {
     }
 
 
-    public void ajouteSalarie(String type, String nom, double salaireDeBase, int experience, String equipe) {
+    public String ajouteSalarie(String type, String nom, double salaireDeBase, int experience, String equipe) {
         String id = UUID.randomUUID().toString();
         TypeEmploye typeEnum;
         try {
@@ -27,11 +26,10 @@ public class GestionPersonnel {
         }
 
         listeEmployes.add(new Employe(id,nom,typeEnum,salaireDeBase,experience,equipe));
-        double salaireFinal = calculSalaireFinal(typeEnum, salaireDeBase, experience);
-        
-        salairesEmployes.put(id, salaireFinal);
+
         
         logs.add(LocalDateTime.now() + " - Ajout de l'employé: " + nom);
+        return id;
     }
     
     public double calculSalaireFinal(TypeEmploye type, double salaireDeBase, int experience) {
@@ -102,8 +100,6 @@ public class GestionPersonnel {
 
         emp.setType(typeEnum);
 
-        double nouveauSalaire = calculSalaireFinal(typeEnum, emp.getSalaireBase(), emp.getExperience());
-        salairesEmployes.put(employeId, nouveauSalaire);
 
         logs.add(LocalDateTime.now() + " - Avancement de l'employé: " + emp.getNom() + " au poste de " + newType);
         System.out.println("Employé promu avec succès!");
