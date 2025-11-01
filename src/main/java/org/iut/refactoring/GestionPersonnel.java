@@ -6,9 +6,8 @@ import java.time.*;
 public class GestionPersonnel {
 
     public List<Employe> listeEmployes = new ArrayList<>();
-    public ArrayList<Object[]> employes = new ArrayList<>();
-    public HashMap<String, Double> salairesEmployes = new HashMap<>();
-    public ArrayList<String> logs = new ArrayList<>();
+    public Map<String, Double> salairesEmployes = new HashMap<>();
+    public List<String> logs = new ArrayList<>();
 
     private Employe findById(String id) {
         return listeEmployes.stream()
@@ -20,24 +19,14 @@ public class GestionPersonnel {
 
     public void ajouteSalarie(String type, String nom, double salaireDeBase, int experience, String equipe) {
         String id = UUID.randomUUID().toString();
-        Object[] emp = new Object[6];
-        emp[0] = id;
-        emp[1] = type;
-        emp[2] = nom;
-        emp[3] = salaireDeBase;
-        emp[4] = experience;
-        emp[5] = equipe;
-        
-        employes.add(emp);
-
         TypeEmploye typeEnum;
         try {
-            typeEnum = TypeEmploye.valueOf(type.replace(" ", "_"));
+            typeEnum = TypeEmploye.valueOf(type.replace(" ", "_").toUpperCase());
         } catch (IllegalArgumentException e) {
             typeEnum = TypeEmploye.INCONNU;
         }
 
-        listeEmployes.add(new Employe((String)emp[0],nom,typeEnum,salaireDeBase,experience,equipe));
+        listeEmployes.add(new Employe(id,nom,typeEnum,salaireDeBase,experience,equipe));
         double salaireFinal = calculSalaireFinal(typeEnum, salaireDeBase, experience);
         
         salairesEmployes.put(id, salaireFinal);
